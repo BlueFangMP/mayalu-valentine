@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Mayalu ❤️</title>
+  <style>
+    :root{
+      --bg1:#0f1020; --bg2:#1a1130;
+      --text:#f6f3ff; --muted:rgba(246,243,255,.78);
+      --card:rgba(255,255,255,.085); --border:rgba(255,255,255,.14);
+      --accent:#ff4d8d; --accent2:#a855f7;
+      --shadow:0 14px 45px rgba(0,0,0,.38);
+      --glass:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--text);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      background:
+        radial-gradient(1200px 900px at 18% 10%, rgba(255,77,141,.24), transparent 58%),
+        radial-gradient(1000px 800px at 82% 30%, rgba(168,85,247,.20), transparent 62%),
+        linear-gradient(160deg,var(--bg1),var(--bg2));
+      overflow-x:hidden;
+      display:grid; place-items:center;
+      padding:26px 0;
+    }
+
+    .blob{
+      position:fixed;
+      width:520px; height:520px;
+      filter: blur(45px);
+      opacity:.35;
+      border-radius: 42% 58% 62% 38% / 38% 44% 56% 62%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,77,141,.65), rgba(168,85,247,.35), transparent 60%);
+      animation: blobFloat 10s ease-in-out infinite;
+      z-index:0;
+      pointer-events:none;
+    }
+    .blob.b1{left:-220px; top:-180px}
+    .blob.b2{right:-260px; bottom:-220px; animation-delay: -3.2s; opacity:.28}
+    @keyframes blobFloat{
+      0%,100%{ transform: translate(0,0) rotate(0deg) scale(1); }
+      50%{ transform: translate(28px,18px) rotate(10deg) scale(1.05); }
+    }
+
+    .wrap{width:min(980px,92vw); display:grid; gap:16px; position:relative; z-index:1;}
+    .hero{
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      background:var(--glass);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-45%;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(255,77,141,.40), transparent 40%),
+        radial-gradient(circle at 72% 45%, rgba(168,85,247,.34), transparent 45%);
+      filter:blur(30px);
+      opacity:.85;
+      pointer-events:none;
+    }
+    h1{margin:0; font-size:clamp(26px,3.5vw,42px); position:relative; letter-spacing:.2px;}
+    .sub{margin:10px 0 0; color:var(--muted); line-height:1.55; position:relative; max-width:70ch;}
+
+    .card{
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      background:var(--card);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(600px 220px at 20% 0%, rgba(255,255,255,.06), transparent 55%);
+      pointer-events:none;
+    }
+    .card h2{margin:0 0 10px; font-size:18px; position:relative}
+    .muted{color:var(--muted); font-size:13px; margin:10px 0 0; position:relative}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; position:relative;}
+    button{
+      border:0; padding:10px 12px; border-radius:12px; cursor:pointer;
+      color:var(--text); font-weight:650; letter-spacing:.2px;
+      background:linear-gradient(135deg, rgba(255,77,141,.95), rgba(168,85,247,.85));
+      box-shadow:0 10px 30px rgba(255,77,141,.18);
+      transition:transform .08s ease, filter .2s ease;
+      user-select:none;
+      position:relative;
+    }
+    button.secondary{
+      background:rgba(255,255,255,.10);
+      border:1px solid var(--border);
+      box-shadow:none;
+      font-weight:600;
+    }
+    button:active{transform:translateY(1px) scale(.99)}
+    button:hover{filter:brightness(1.05)}
+    button:disabled{opacity:.45; cursor:not-allowed}
+
+    .box{
+      margin-top:12px; padding:14px; min-height:86px;
+      border-radius:14px; border:1px dashed rgba(255,255,255,.22);
+      background:rgba(0,0,0,.12);
+      display:grid; align-content:center;
+      position:relative;
+    }
+
+    .layer{display:none}
+    .layer.active{display:block}
+
+    .progress{
+      margin-top:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(0,0,0,.10);
+      border-radius:999px;
+      overflow:hidden;
+      height:12px;
+      position:relative;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, rgba(255,77,141,.95), rgba(168,85,247,.85));
+      transition:width .25s ease;
+    }
+    .stat{margin-top:8px; color:var(--muted); font-size:13px; position:relative}
+
+    .grid{display:grid; grid-template-columns:1.05fr .95fr; gap:16px;}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .screen{
+      position:fixed; inset:0;
+      display:none; place-items:center; padding:18px;
+      background:
+        radial-gradient(900px 600px at 35% 20%, rgba(255,77,141,.30), transparent 55%),
+        radial-gradient(900px 700px at 80% 50%, rgba(168,85,247,.25), transparent 60%),
+        linear-gradient(160deg,var(--bg1),var(--bg2));
+      z-index:60;
+    }
+    .screen.open{display:grid}
+    .screenCard{
+      width:min(560px,92vw);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      background:var(--glass);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .screenCard::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,77,141,.42), transparent 42%),
+        radial-gradient(circle at 70% 45%, rgba(168,85,247,.36), transparent 48%);
+      filter:blur(28px);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .screenCard h2{margin:0 0 8px; font-size:18px; position:relative}
+    .screenCard p{margin:0 0 12px; color:var(--muted); line-height:1.5; position:relative}
+    .inputRow{display:flex; gap:10px; position:relative}
+    input{
+      flex:1;
+      padding:11px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus{border-color:rgba(255,255,255,.35)}
+    .error{color:rgba(255,120,120,.95); font-size:13px; margin-top:10px; display:none; position:relative}
+
+    .heart{
+      position:fixed; bottom:-20px;
+      pointer-events:none; opacity:.9;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));
+      animation:floatUp linear forwards;
+      z-index:5;
+    }
+    @keyframes floatUp{to{ transform:translateY(-110vh) translateX(var(--drift)); opacity:0 }}
+
+    .spark{
+      position:absolute;
+      width:10px; height:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.9);
+      opacity:.9;
+      pointer-events:none;
+      animation:spark 520ms ease-out forwards;
+      filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));
+    }
+    @keyframes spark{to{ transform:translate(var(--dx), var(--dy)) scale(.2); opacity:0 }}
+
+    .shake{ animation: shake 420ms ease-in-out; }
+    @keyframes shake{
+      0%,100%{ transform:translateX(0) }
+      20%{ transform:translateX(-6px) }
+      40%{ transform:translateX(6px) }
+      60%{ transform:translateX(-4px) }
+      80%{ transform:translateX(4px) }
+    }
+
+    canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:65; display:none;}
+
+    .overlay{
+      position:fixed; inset:0; background:rgba(0,0,0,.55);
+      display:none; align-items:center; justify-content:center; padding:18px;
+      z-index:70;
+    }
+    .overlay.open{display:flex}
+    .modal{
+      width:min(640px,92vw);
+      border-radius:18px;
+      border:1px solid var(--border);
+      background:var(--glass);
+      box-shadow:0 22px 70px rgba(0,0,0,.55);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .modal::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(255,77,141,.35), transparent 42%),
+        radial-gradient(circle at 72% 45%, rgba(168,85,247,.30), transparent 48%);
+      filter:blur(28px);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .modal h3{margin:0 0 8px; font-size:18px; position:relative}
+    .modal p{margin:0 0 14px; color:var(--muted); line-height:1.55; position:relative}
+    .choiceArea{position:relative; height:64px; margin-top:6px}
+    .choiceArea .yesBtn{position:relative; z-index:2}
+    .choiceArea .noBtn{
+      position:absolute; left:150px; top:0; z-index:1;
+      background:rgba(255,255,255,.10);
+      border:1px solid var(--border);
+      box-shadow:none;
+      font-weight:600;
+    }
+    .modalFooter{display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:8px; position:relative}
+
+    .finale{
+      position:fixed; inset:0;
+      display:none; place-items:center; padding:18px;
+      background:rgba(0,0,0,.40);
+      z-index:80; text-align:center;
+    }
+    .finale.open{display:grid}
+    .finaleCard{
+      width:min(760px,92vw);
+      border-radius:18px;
+      border:1px solid var(--border);
+      background:var(--glass);
+      box-shadow:0 22px 70px rgba(0,0,0,.55);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .finaleCard::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        radial-gradient(circle at 35% 25%, rgba(255,77,141,.40), transparent 42%),
+        radial-gradient(circle at 70% 55%, rgba(168,85,247,.34), transparent 48%);
+      filter:blur(30px);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .finaleCard h2{margin:0 0 10px; font-size:clamp(22px,3.2vw,38px); position:relative}
+    .finaleCard p{margin:0; color:var(--muted); line-height:1.65; position:relative}
+    .finaleCard .row{justify-content:center; margin-top:14px}
+
+    .stickers{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; position:relative;}
+    .sticker{
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      color:rgba(246,243,255,.80);
+    }
+
+    /* Sound gate overlay */
+    .soundGate{
+      position:fixed; inset:0;
+      display:grid; place-items:center; padding:18px;
+      background:rgba(0,0,0,.55);
+      z-index:90;
+    }
+    .soundCard{
+      width:min(520px,92vw);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      background:var(--glass);
+      box-shadow:0 22px 70px rgba(0,0,0,.55);
+      padding:18px;
+      text-align:center;
+    }
+    .soundTitle{font-size:20px; font-weight:800; margin-bottom:8px;}
+    .soundText{opacity:.80; line-height:1.55; margin-bottom:14px;}
+    .soundBtns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+    @media (prefers-reduced-motion: reduce){
+      .heart{display:none}
+      .bar{transition:none}
+      .blob{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <canvas id="confetti"></canvas>
+
+  <!-- Music (hidden) -->
+  <audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+
+  <!-- One-tap sound enable (required by browsers) -->
+  <div class="soundGate" id="soundGate">
+    <div class="soundCard" id="soundCard">
+      <div class="soundTitle">One more thing 💗</div>
+      <div class="soundText">Tap once to turn on the music.</div>
+      <div class="soundBtns">
+        <button id="btnEnableSound">Enable music</button>
+        <button class="secondary" id="btnNoSound">No music</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen open" id="screenPassword">
+    <div class="screenCard" id="screenCard">
+      <h2>Unlock 💌</h2>
+      <p>Hi Mayalu ❤️ Type the secret word to open your surprise.</p>
+      <div class="inputRow">
+        <input id="secretInput" placeholder="Secret word..." autocomplete="off" />
+        <button id="btnUnlock">Unlock</button>
+      </div>
+      <div class="error" id="lockError">Not quite 🙂 try again.</div>
+      <div class="stickers" aria-hidden="true">
+        <span class="sticker">🥟 momo</span>
+        <span class="sticker">💗 for you</span>
+        <span class="sticker">✨ secret</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="main" style="display:none;">
+    <div class="hero">
+      <h1>Hi <span id="herName">Mayalu</span> ❤️</h1>
+      <p class="sub">
+        This is a tiny little world I made for you. Click through it slowly. I’m right here with you, in every line.
+      </p>
+      <div class="stickers" aria-hidden="true">
+        <span class="sticker">💌 one page</span>
+        <span class="sticker">🫶 all love</span>
+        <span class="sticker">✨ just us</span>
+      </div>
+    </div>
+
+    <div class="card layer active" id="layer1">
+      <h2>First: a warm smile test 😌</h2>
+      <p class="muted" style="margin-top:0">Pick one. I already know what you’ll choose.</p>
+
+      <div class="box">
+        <p style="margin:0; line-height:1.6">If we had a title, it would be…</p>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <button class="secondary" data-choice="My favorite chapter">My favorite chapter</button>
+        <button class="secondary" data-choice="A soft love story">A soft love story</button>
+        <button class="secondary" data-choice="Something I never want to end">Something I never want to end</button>
+      </div>
+
+      <p class="muted" id="layer1Reply"></p>
+
+      <div class="row" style="margin-top:12px; justify-content:flex-end">
+        <button id="btnToLayer2">Continue →</button>
+      </div>
+    </div>
+
+    <div class="grid layer" id="layer2">
+      <div class="card" id="reasonsCard">
+        <h2>Reasons (that are only true for you)</h2>
+        <div class="row">
+          <button id="btnReason">Give me one</button>
+          <button class="secondary" id="btnSave" disabled>Save this one</button>
+        </div>
+
+        <div class="box">
+          <p id="reasonText" style="margin:0; line-height:1.6">
+            Click “Give me one” 🙂 (I have a whole list.)
+          </p>
+        </div>
+
+        <div class="progress"><div class="bar" id="bar"></div></div>
+        <div class="stat" id="stat">0 / 0 discovered</div>
+
+        <p class="muted">These aren’t copy-paste lines. They’re the way you make me feel.</p>
+      </div>
+
+      <div class="card">
+        <h2>Saved (your favorites)</h2>
+        <p class="muted" style="margin-top:0">Keep the ones you like. I’m taking notes 😌</p>
+        <div class="box" style="min-height:160px">
+          <ol id="savedList" style="margin:0; padding-left:18px; color:var(--muted); line-height:1.6;">
+            <li>Nothing saved yet.</li>
+          </ol>
+        </div>
+
+        <div class="row" style="margin-top:12px; justify-content:flex-end">
+          <button id="btnToLayer3">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card layer" id="layer3">
+      <h2>Now: the most important question 😈</h2>
+      <p class="muted" style="margin-top:0">Choose carefully. The page is watching. 👀</p>
+
+      <div class="box" id="quizBox" style="min-height:92px">
+        <p style="margin:0; line-height:1.6">
+          Who’s your favorite person?
+        </p>
+      </div>
+
+      <div class="row" style="margin-top:12px" id="quizOptions"></div>
+      <p class="muted" id="quizReply"></p>
+
+      <div class="row" style="margin-top:12px; justify-content:flex-end">
+        <button id="btnToFinal" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <div class="card layer" id="finalLayer">
+      <h2>Okay… final question 💗</h2>
+      <p class="muted" style="margin-top:0">Mayalu, I’m asking you properly now.</p>
+
+      <div class="row" style="margin-top:10px">
+        <button id="btnAsk">Will you be my Valentine?</button>
+        <button class="secondary" id="btnCopy">Copy a message</button>
+      </div>
+
+      <p class="muted" id="copyStatus"></p>
+</div>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="valModal">
+      <h3 id="modalTitle">Mayalu… will you be my Valentine? 💗</h3>
+      <p id="modalText">
+        Mayalu… you mean more to me than words can explain.
+        I don’t just like you — I choose you.
+        Every day. Every version of you. Every moment.
+      </p>
+
+      <div class="choiceArea" id="choiceArea">
+        <button class="yesBtn" id="btnYes">Yes</button>
+        <button class="noBtn secondary" id="btnNo" type="button">No</button>
+      </div>
+
+      <div class="modalFooter">
+        <button class="secondary" id="btnClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="finale" id="finale" aria-hidden="true">
+    <div class="finaleCard">
+      <h2>YAYYYYY 💘</h2>
+      <p>
+        Mayalu, you just made my whole heart smile.<br/>
+        Happy Valentine’s Day ❤️<br/>
+        Come here — I owe you the biggest hug.
+      </p>
+      <div class="row">
+        <button class="secondary" id="btnFinaleClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HER_NAME = "Mayalu";
+    const SECRET = "momo";
+
+    const REASONS = [
+      "When you’re happy, I feel it like sunlight.",
+      "You have a way of making chaos feel manageable.",
+      "I love the little faces you make without noticing.",
+      "Talking to you feels like exhaling after a long day.",
+      "You’re gentle with my heart, even when you’re joking.",
+      "You make ordinary places feel like special memories.",
+      "You’re the reason I check my phone and smile.",
+      "I love how you care — quietly, deeply, genuinely.",
+      "With you, I feel lucky and safe at the same time.",
+      "You make me want to show up as my best self.",
+      "You’re my favorite ‘good news’ every day.",
+      "You’re beautiful… and you’re even prettier on the inside."
+    ];
+
+    const SWEET_MESSAGE =
+      "Happy Valentine’s Day Mayalu ❤️ You’re my favorite person. I’m grateful for you — today, tomorrow, always.";
+
+    const QUIZ = {
+      correct: "You (my boyfriend 😌)",
+      decoys: [
+        "A celebrity 😭","My phone 📱","Food (valid) 🍟","Sleep 😴",
+        "Coffee ☕","Instagram 😵","My pillow 🛏️","My future self 😌"
+      ],
+      wrongReplies: [
+        "You really chose that? 😭 Pick again.",
+        "Nope 🙂 try again.",
+        "Incorrect 😤 one more try.",
+        "I’m giving you another chance… go again.",
+        "That answer is suspicious 🤨 try again."
+      ],
+      correctReply: "Correct 😌 I knew it. Continue →"
+    };
+
+    const qs = (id) => document.getElementById(id);
+    qs("herName").textContent = HER_NAME;
+
+    // ===== Music gate =====
+    const bgm = qs("bgm");
+    const soundGate = qs("soundGate");
+    const btnEnableSound = qs("btnEnableSound");
+    const btnNoSound = qs("btnNoSound");
+
+    async function enableMusic() {
+      try {
+        bgm.volume = 0.55;
+        await bgm.play();
+      } catch {
+        // ignore
+      } finally {
+        soundGate.style.display = "none";
+      }
+    }
+    btnEnableSound.addEventListener("click", enableMusic);
+    btnNoSound.addEventListener("click", () => { soundGate.style.display = "none"; });
+
+    function popHeart() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = Math.random() > 0.2 ? "❤️" : "💗";
+      h.style.left = Math.floor(Math.random() * 100) + "vw";
+      h.style.setProperty("--drift", (Math.random() * 120 - 60).toFixed(0) + "px");
+      h.style.animationDuration = (Math.random() * 2.2 + 3.0).toFixed(2) + "s";
+      h.style.fontSize = (Math.random() * 16 + 14).toFixed(0) + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }
+
+    function sparkleBurst(el, count = 12) {
+      const r = el.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("div");
+        s.className = "spark";
+        const x = (r.width * 0.25) + Math.random() * (r.width * 0.5);
+        const y = (r.height * 0.25) + Math.random() * (r.height * 0.5);
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+        s.style.setProperty("--dx", (Math.random() * 140 - 70).toFixed(0) + "px");
+        s.style.setProperty("--dy", (Math.random() * 120 - 60).toFixed(0) + "px");
+        s.style.background = Math.random() > 0.5 ? "rgba(255,255,255,.92)" : "rgba(255,77,141,.85)";
+        el.appendChild(s);
+        setTimeout(() => s.remove(), 600);
+      }
+    }
+
+    // ===== Password =====
+    const screenPassword = qs("screenPassword");
+    const main = qs("main");
+    const secretInput = qs("secretInput");
+    const lockError = qs("lockError");
+    const screenCard = qs("screenCard");
+
+    function tryUnlock() {
+      const v = (secretInput.value || "").trim().toLowerCase();
+      if (v && v === SECRET.toLowerCase()) {
+        screenPassword.classList.remove("open");
+        main.style.display = "grid";
+        popHeart(); popHeart(); popHeart();
+      } else {
+        lockError.style.display = "block";
+        screenCard.classList.remove("shake");
+        void screenCard.offsetWidth;
+        screenCard.classList.add("shake");
+        sparkleBurst(screenCard, 10);
+        popHeart();
+      }
+    }
+    qs("btnUnlock").addEventListener("click", tryUnlock);
+    secretInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
+
+    // ===== Layers (hidden) =====
+    const layers = [qs("layer1"), qs("layer2"), qs("layer3"), qs("finalLayer")];
+    function setLayer(idx) {
+      layers.forEach((l, i) => l.classList.toggle("active", i === idx));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      popHeart();
+    }
+
+    // ===== Layer 1 =====
+    const layer1Reply = qs("layer1Reply");
+    document.querySelectorAll("[data-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const c = btn.dataset.choice;
+        const replies = [
+          `Approved ✅ "${c}" — that’s us.`,
+          `That one 😌 "${c}" fits perfectly.`,
+          `"${c}"… yeah. That’s exactly how it feels.`
+        ];
+        layer1Reply.textContent = replies[Math.floor(Math.random() * replies.length)];
+        sparkleBurst(qs("layer1"), 12);
+        popHeart();
+      });
+    });
+    qs("btnToLayer2").addEventListener("click", () => setLayer(1));
+
+    // ===== Layer 2 (Reasons) =====
+    const reasonText = qs("reasonText");
+    const btnSave = qs("btnSave");
+    const savedList = qs("savedList");
+    const bar = qs("bar");
+    const stat = qs("stat");
+    const reasonsCard = qs("reasonsCard");
+
+    let lastIdx = -1;
+    let currentReason = "";
+    const seen = new Set();
+    const saved = [];
+
+    function updateProgress() {
+      const total = REASONS.length;
+      const discovered = seen.size;
+      const pct = total ? Math.round((discovered / total) * 100) : 0;
+      bar.style.width = pct + "%";
+      stat.textContent = `${discovered} / ${total} discovered`;
+    }
+
+    function renderSaved() {
+      savedList.innerHTML = "";
+      if (!saved.length) {
+        const li = document.createElement("li");
+        li.textContent = "Nothing saved yet.";
+        savedList.appendChild(li);
+        return;
+      }
+      for (const r of saved) {
+        const li = document.createElement("li");
+        li.textContent = r;
+        savedList.appendChild(li);
+      }
+    }
+
+    qs("btnReason").addEventListener("click", () => {
+      if (!REASONS.length) return;
+      let i = Math.floor(Math.random() * REASONS.length);
+      if (REASONS.length > 1) while (i === lastIdx) i = Math.floor(Math.random() * REASONS.length);
+      lastIdx = i;
+
+      currentReason = REASONS[i];
+      reasonText.textContent = currentReason;
+      btnSave.disabled = false;
+
+      seen.add(currentReason);
+      updateProgress();
+      sparkleBurst(reasonsCard, 10);
+      popHeart();
+    });
+
+    btnSave.addEventListener("click", () => {
+      if (!currentReason) return;
+      if (!saved.includes(currentReason)) {
+        saved.push(currentReason);
+        renderSaved();
+        sparkleBurst(qs("layer2"), 10);
+        popHeart();
+      }
+    });
+
+    updateProgress();
+    renderSaved();
+
+    // ===== Layer 3 (Quiz) =====
+    const quizOptions = qs("quizOptions");
+    const quizReply = qs("quizReply");
+    const btnToFinal = qs("btnToFinal");
+    const quizBox = qs("quizBox");
+    const layer3 = qs("layer3");
+    let wrongCount = 0;
+
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+    function sampleDecoys(k) { return [...QUIZ.decoys].sort(() => Math.random() - 0.5).slice(0, k); }
+
+    function reshuffleQuizButtons(extraDecoys = 0) {
+      const currentCount = quizOptions.querySelectorAll("button").length || 4;
+      const newTotal = clamp(currentCount + extraDecoys, 4, 6);
+      const newDecoys = sampleDecoys(newTotal - 1);
+      const newOpts = [QUIZ.correct, ...newDecoys].sort(() => Math.random() - 0.5);
+
+      quizOptions.innerHTML = "";
+      for (const opt of newOpts) {
+        const b = document.createElement("button");
+        b.className = "secondary";
+        b.textContent = opt;
+        b.addEventListener("click", () => handleQuizChoice(opt));
+        quizOptions.appendChild(b);
+      }
+    }
+
+    function handleQuizChoice(opt) {
+      if (opt === QUIZ.correct) {
+        quizReply.textContent = QUIZ.correctReply;
+        btnToFinal.disabled = false;
+        sparkleBurst(layer3, 18);
+        popHeart(); popHeart();
+        return;
+      }
+      wrongCount += 1;
+      quizReply.textContent = QUIZ.wrongReplies[Math.floor(Math.random() * QUIZ.wrongReplies.length)];
+
+      quizBox.classList.remove("shake");
+      void quizBox.offsetWidth;
+      quizBox.classList.add("shake");
+      sparkleBurst(quizBox, 16);
+      popHeart();
+
+      reshuffleQuizButtons(wrongCount === 2 ? 1 : 0);
+    }
+
+    function buildQuiz() {
+      wrongCount = 0;
+      quizReply.textContent = "";
+      btnToFinal.disabled = true;
+      reshuffleQuizButtons(0);
+    }
+
+    qs("btnToLayer3").addEventListener("click", () => { buildQuiz(); setLayer(2); });
+    btnToFinal.addEventListener("click", () => setLayer(3));
+    buildQuiz();
+
+    // ===== Final copy =====
+    qs("btnCopy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SWEET_MESSAGE);
+        qs("copyStatus").textContent = "Copied 💌";
+        sparkleBurst(qs("finalLayer"), 10);
+        popHeart();
+      } catch {
+        qs("copyStatus").textContent = "Couldn’t copy (browser blocked clipboard).";
+      }
+    });
+
+    // ===== Valentine modal + moving No =====
+    const overlay = qs("overlay");
+    const choiceArea = qs("choiceArea");
+    const btnNo = qs("btnNo");
+    const valModal = qs("valModal");
+
+    function clamp2(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    function resetNoButtonPosition() {
+      const area = choiceArea.getBoundingClientRect();
+      const noRect = btnNo.getBoundingClientRect();
+      const pad = 6;
+      btnNo.style.left = `${clamp2(160, pad, area.width - noRect.width - pad)}px`;
+      btnNo.style.top  = `${clamp2(0,   pad, area.height - noRect.height - pad)}px`;
+    }
+
+    function dodge(mx, my) {
+      const area = choiceArea.getBoundingClientRect();
+      const noRect = btnNo.getBoundingClientRect();
+
+      const x = mx - area.left;
+      const y = my - area.top;
+
+      const bx = (noRect.left - area.left) + noRect.width / 2;
+      const by = (noRect.top - area.top) + noRect.height / 2;
+
+      const dx = bx - x;
+      const dy = by - y;
+      const dist = Math.hypot(dx, dy);
+
+      const THRESH = 115;
+      if (dist < THRESH) {
+        const pad = 6;
+        const step = 150;
+        const nx = dx / (dist || 1);
+        const ny = dy / (dist || 1);
+
+        const newLeft = (noRect.left - area.left) + nx * step;
+        const newTop  = (noRect.top  - area.top)  + ny * step;
+
+        const clampedLeft = clamp2(newLeft, pad, area.width - noRect.width - pad);
+        const clampedTop  = clamp2(newTop,  pad, area.height - noRect.height - pad);
+
+        const stuck =
+          Math.abs(clampedLeft - (noRect.left - area.left)) < 2 &&
+          Math.abs(clampedTop  - (noRect.top  - area.top))  < 2;
+
+        if (stuck) {
+          btnNo.style.left = `${clamp2(Math.random() * (area.width - noRect.width), pad, area.width - noRect.width - pad)}px`;
+          btnNo.style.top  = `${clamp2(Math.random() * (area.height - noRect.height), pad, area.height - noRect.height - pad)}px`;
+        } else {
+          btnNo.style.left = `${clampedLeft}px`;
+          btnNo.style.top  = `${clampedTop}px`;
+        }
+      }
+    }
+
+    choiceArea.addEventListener("mousemove", (e) => dodge(e.clientX, e.clientY));
+    btnNo.addEventListener("mouseenter", (e) => dodge(e.clientX, e.clientY));
+    btnNo.addEventListener("click", () => {
+      btnNo.textContent = "Nice try 🙂";
+      sparkleBurst(valModal, 14);
+      popHeart();
+    });
+
+    function openModal() {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      btnNo.textContent = "No";
+      resetNoButtonPosition();
+      sparkleBurst(valModal, 10);
+      popHeart(); popHeart();
+    }
+    function closeModal() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    qs("btnAsk").addEventListener("click", openModal);
+    qs("btnClose").addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+
+    // ===== Confetti + finale =====
+    const confettiCanvas = qs("confetti");
+    const ctx = confettiCanvas.getContext("2d");
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth * devicePixelRatio;
+      confettiCanvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function startConfetti(ms = 2600) {
+      confettiCanvas.style.display = "block";
+      const t0 = performance.now();
+      const particles = [];
+      const N = 220;
+
+      for (let i = 0; i < N; i++) {
+        particles.push({
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * 260,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.2 + Math.random() * 4.2,
+          s: 4 + Math.random() * 6,
+          a: Math.random() * Math.PI * 2,
+          va: (Math.random() - 0.5) * 0.24
+        });
+      }
+
+      function frame(t) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.a += p.va;
+          p.vy += 0.02;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.a);
+          ctx.globalAlpha = 0.9;
+          ctx.fillStyle = "rgba(255,255,255,0.85)";
+          ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s * 0.6);
+          ctx.restore();
+        }
+
+        if (t - t0 < ms) requestAnimationFrame(frame);
+        else {
+          confettiCanvas.style.display = "none";
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    const finale = qs("finale");
+    qs("btnYes").addEventListener("click", () => {
+      closeModal();
+
+      setTimeout(() => {
+        startConfetti(3000);
+        finale.classList.add("open");
+        finale.setAttribute("aria-hidden", "false");
+        sparkleBurst(finale, 24);
+        popHeart(); popHeart(); popHeart();
+      }, 350);
+    });
+    qs("btnFinaleClose").addEventListener("click", () => {
+      finale.classList.remove("open");
+      finale.setAttribute("aria-hidden", "true");
+    });
+  </script>
+</body>
+</html>
